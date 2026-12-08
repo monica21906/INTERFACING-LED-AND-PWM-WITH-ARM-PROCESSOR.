@@ -54,17 +54,58 @@ Header:
 
 # PIN DIAGRAM :
 
+<img width="922" height="543" alt="image" src="https://github.com/user-attachments/assets/d8561a33-f439-4752-bc3d-3ba1d950144a" />
+
 
 # CIRCUIT DIAGRAM:
  
- 
-# PROGRAM:
 
+ <img width="768" height="385" alt="image" src="https://github.com/user-attachments/assets/e2001668-4e63-4038-9d79-64f8b9a73537" />
+
+# PROGRAM:
+```
+   #include <lpc17xx.h>
+  #include "pwm.h"
+  #include "delay.h"
+  #define CYCLE_TIME 100
+  /* start the main program */
+  int main()
+  {
+  int dutyCycle;
+  SystemInit(); /* Clock and PLL configuration */
+  PWM_Init(CYCLE_TIME); /* Initialize the PWM module and the Cycle time(Ton+Toff) is
+  set to 255(similar to arduino)*/
+  PWM_Start(PWM_3); /* Enable PWM output on PWM_1-PWM_4 (P2_0 - P2_3) */
+  while(1)
+  {
+  for(dutyCycle=0;dutyCycle<CYCLE_TIME;dutyCycle++) /* Increase the Brightness of the
+  Leds */
+  {
+  PWM_SetDutyCycle(PWM_3,dutyCycle); //P2_2
+  DELAY_ms(10);
+  }
+  17
+  for(dutyCycle=CYCLE_TIME;dutyCycle>0;dutyCycle--) /* Decrease the Brightness of the
+  Leds */
+  {
+  PWM_SetDutyCycle(PWM_3,dutyCycle); //P2_2
+  DELAY_ms(10);
+  }
+  }
+  }
+```
 
  
 # Output:
 
 
+
+<img width="685" height="905" alt="image" src="https://github.com/user-attachments/assets/00f3ede3-0235-4b07-bfa1-d51bde03bb2b" />
+
+
+
+# RESULT:
+Thus,an embedded C program is written in order to interface PWM with LPC1768.
 
 
 
